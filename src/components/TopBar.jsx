@@ -1,7 +1,7 @@
 import React from 'react'
 
 const MenuIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
     <line x1="3" y1="6"  x2="21" y2="6"/>
     <line x1="3" y1="12" x2="21" y2="12"/>
     <line x1="3" y1="18" x2="21" y2="18"/>
@@ -33,16 +33,16 @@ export default function TopBar({
   const endDisabled = summaryLoading || !canEndSession
 
   const t = {
-    bg:         dark ? '#12151e'                   : '#ffffff',
-    border:     dark ? 'rgba(255,255,255,0.06)'    : 'rgba(26,31,54,0.07)',
-    text:       dark ? '#e8eaf2'                   : '#1a1f36',
-    textMuted:  dark ? '#5a637d'                   : '#9aa0b8',
-    textSec:    dark ? '#8892aa'                   : '#6b7280',
-    pillBg:     dark ? 'rgba(74,124,107,0.12)'     : 'rgba(74,124,107,0.07)',
-    pillBorder: dark ? 'rgba(74,124,107,0.3)'      : 'rgba(74,124,107,0.18)',
-    pillText:   dark ? '#6ec49a'                   : '#3a6358',
-    menuBg:     dark ? 'rgba(255,255,255,0.05)'    : 'rgba(26,31,54,0.04)',
-    menuHover:  dark ? 'rgba(255,255,255,0.08)'    : 'rgba(26,31,54,0.07)',
+    bg:         dark ? '#12151e'                : '#ffffff',
+    border:     dark ? 'rgba(255,255,255,0.06)' : 'rgba(26,31,54,0.07)',
+    text:       dark ? '#e8eaf2'                : '#1a1f36',
+    textMuted:  dark ? '#5a637d'                : '#9aa0b8',
+    textSec:    dark ? '#8892aa'                : '#6b7280',
+    pillBg:     dark ? 'rgba(74,124,107,0.12)'  : 'rgba(74,124,107,0.07)',
+    pillBorder: dark ? 'rgba(74,124,107,0.3)'   : 'rgba(74,124,107,0.18)',
+    pillText:   dark ? '#6ec49a'                : '#3a6358',
+    menuBg:     dark ? 'rgba(255,255,255,0.05)' : 'rgba(26,31,54,0.04)',
+    menuHover:  dark ? 'rgba(255,255,255,0.08)' : 'rgba(26,31,54,0.07)',
   }
 
   return (
@@ -50,14 +50,15 @@ export default function TopBar({
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      padding: '12px 20px',
+      padding: '10px 14px',
       background: t.bg,
       borderBottom: `1px solid ${t.border}`,
       position: 'sticky',
       top: 0,
       zIndex: 20,
-      gap: 12,
+      gap: 8,
       fontFamily: "'DM Sans', sans-serif",
+      minHeight: 56,
     }}>
       <style>{`
         @keyframes onlinePulse {
@@ -66,121 +67,151 @@ export default function TopBar({
         }
         .topbar-menu-btn {
           transition: background 0.15s ease;
+          display: none;
         }
         .topbar-menu-btn:hover {
           background: ${t.menuHover} !important;
         }
+        .end-session-text { display: inline; }
+        .online-pill-text { display: inline; }
+
+        @media (max-width: 1023px) {
+          .topbar-menu-btn {
+            display: flex !important;
+          }
+          /* Hide "End session" text on very small screens, show icon only */
+          .end-session-text {
+            display: none;
+          }
+          /* Shrink online pill on mobile */
+          .online-pill-text {
+            display: none;
+          }
+        }
+
+        @media (max-width: 400px) {
+          .topbar-title {
+            font-size: 13px !important;
+          }
+        }
       `}</style>
 
-      {/* Left — hamburger (mobile) + identity */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-        {/* Mobile menu button */}
+      {/* ── LEFT: Hamburger + Identity ── */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: 1 }}>
+
+        {/* Hamburger — mobile only */}
         {onMenuOpen && (
           <button
             className="topbar-menu-btn"
             onClick={onMenuOpen}
             title="Open sidebar"
             style={{
-              display: 'none', // shown via media query override below
-              width: 34, height: 34,
+              width: 36,
+              height: 36,
               borderRadius: 10,
               background: t.menuBg,
               border: `1px solid ${t.border}`,
-              alignItems: 'center', justifyContent: 'center',
+              alignItems: 'center',
+              justifyContent: 'center',
               cursor: 'pointer',
               color: t.textSec,
               flexShrink: 0,
-            }}
-            // Use inline style override hack since we can't use Tailwind here
-            ref={el => {
-              if (el) {
-                const mq = window.matchMedia('(max-width: 1023px)')
-                const apply = () => el.style.display = mq.matches ? 'flex' : 'none'
-                apply()
-                mq.addEventListener('change', apply)
-              }
             }}
           >
             <MenuIcon />
           </button>
         )}
 
-        {/* Sathi avatar + title */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+        {/* Avatar + title */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
           <div style={{
-            width: 36, height: 36,
-            borderRadius: 12,
+            width: 34,
+            height: 34,
+            borderRadius: 11,
             background: '#1a1f36',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
             flexShrink: 0,
           }}>
             <HeartIcon />
           </div>
 
           <div style={{ minWidth: 0 }}>
-            <h1 style={{
-              fontSize: 15,
-              fontWeight: 600,
-              color: t.text,
-              lineHeight: 1.2,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              fontFamily: "'DM Sans', sans-serif",
-              letterSpacing: '-0.2px',
-            }}>
+            <h1
+              className="topbar-title"
+              style={{
+                fontSize: 14,
+                fontWeight: 600,
+                color: t.text,
+                lineHeight: 1.2,
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                fontFamily: "'DM Sans', sans-serif",
+                letterSpacing: '-0.2px',
+              }}
+            >
               {title || 'MindSathi'}
             </h1>
             <p style={{
               fontSize: 11,
               color: t.textMuted,
-              lineHeight: 1.2,
+              lineHeight: 1.3,
               display: 'flex',
               alignItems: 'center',
               gap: 4,
+              marginTop: 1,
             }}>
               <ShieldIcon />
-              End-to-end encrypted
+              end encrypted
             </p>
           </div>
         </div>
       </div>
 
-      {/* Right — online pill + dark toggle */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+      {/* ── RIGHT: Online pill + End session ── */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+
+        {/* Online pill */}
         {online && (
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 6,
+            gap: 5,
             background: t.pillBg,
             border: `1px solid ${t.pillBorder}`,
             borderRadius: 50,
-            padding: '5px 12px',
+            padding: '5px 10px',
             fontSize: 12,
             fontWeight: 500,
             color: t.pillText,
+            whiteSpace: 'nowrap',
           }}>
             <span style={{
-              width: 7, height: 7,
+              width: 7,
+              height: 7,
               borderRadius: '50%',
               background: '#4CCF82',
               display: 'inline-block',
+              flexShrink: 0,
               animation: 'onlinePulse 2.5s ease-in-out infinite',
             }} />
-            Sathi is here
+            <span className="online-pill-text">Sathi is here</span>
           </div>
         )}
 
+        {/* End session button */}
         {onEndSession && (
           <button
             onClick={onEndSession}
             disabled={endDisabled}
+            title={!canEndSession ? 'Share at least 4 messages to end the session' : undefined}
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 6,
-              padding: '6px 12px',
+              gap: 5,
+              padding: '6px 10px',
               borderRadius: 50,
               background: 'none',
               border: `1px solid ${dark ? 'rgba(255,255,255,0.1)' : 'rgba(26,31,54,0.12)'}`,
@@ -190,14 +221,13 @@ export default function TopBar({
               cursor: endDisabled ? 'not-allowed' : (summaryLoading ? 'wait' : 'pointer'),
               fontFamily: "'DM Sans', sans-serif",
               transition: 'all 0.2s ease',
-              opacity: endDisabled ? 0.6 : 1,
+              opacity: endDisabled ? 0.5 : 1,
+              whiteSpace: 'nowrap',
             }}
-            title={!canEndSession ? 'Share at least 4 messages to end the session' : undefined}
           >
-            {summaryLoading ? 'Summarizing...' : '✦ End session'}
+            ✦ <span className="end-session-text">{summaryLoading ? 'Summarizing...' : 'End session'}</span>
           </button>
         )}
-
       </div>
     </header>
   )
